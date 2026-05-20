@@ -15,17 +15,14 @@ print(X.head())
 y = df['target']
 print(type(y))
 print(y.head())
+from sklearn.model_selection import train_test_split
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.25, random_state=4)
 
-from sklearn.neighbors import KNeighborsClassifier
-knn = KNeighborsClassifier(n_neighbors=5)
-knn.fit(X_train, y_train)
-acc = knn.score(X_test, y_test)
-print("Accuracy:", acc)  #test
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+from sklearn.svm import SVC
 
-from sklearn.neighbors import KNeighborsClassifier
-
-knn = KNeighborsClassifier(n_neighbors=5)
-knn.fit(X_train, y_train)
-acc = knn.score(X_test, y_test)
-
+model_ss = make_pipeline(StandardScaler(), SVC())
+model_ss.fit(X_train, y_train)
+acc = model_ss.score(X_test, y_test)
 print("Accuracy:", acc)
